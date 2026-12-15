@@ -6,14 +6,15 @@ The backend APIs of the Student Portal were manually tested using Postman to ver
 
 ## API Testing
 
-| Test Case                 | Method | Endpoint             | Expected Result   |
-| Student Login             | POST   | `/login`             | 200 OK            |
-| Invalid Credentials       | POST   | `/login`             | 401 Unauthorized  |
-| Access Without Token      | GET    | `/student/results`   | 401 Unauthorized  |
-| Access With Valid Token   | GET    | `/student/results`   | 200 OK            |
-| Access With Invalid Token | GET    | `/student/results`   | 401 Unauthorized  |
-| Logout                    | POST   | `/logout`            | 200 OK            |
-| Reuse Revoked Token       | GET    | `/student/results`   | 401 Unauthorized  |
+| Test Case | Method | Endpoint | Expected Result |
+|---|---|---|---|
+| Student Login | POST | `/login` | 200 OK |
+| Invalid Credentials | POST | `/login` | 401 Unauthorized |
+| Access Without Token | GET | `/student/results` | 401 Unauthorized |
+| Access With Valid Token | GET | `/student/results` | 200 OK |
+| Access With Invalid Token | GET | `/student/results` | 401 Unauthorized |
+| Logout | POST | `/logout` | 200 OK |
+| Reuse Revoked Token | GET | `/student/results` | 401 Unauthorized |
 
 ## Token Expiration Testing
 

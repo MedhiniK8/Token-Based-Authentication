@@ -2,7 +2,7 @@
 
 ## 1. About the Project
 
-This project was developed as part of understanding **Token-Based Authentication**, a topic from Cryptography and Network Security Course.
+This project was developed as part of understanding **Token-Based Authentication**, a topic covered in the Cryptography and Network Security (Crypto) chapter.
 
 The objective is to understand how authentication tokens are generated, validated, and used to provide secure access to protected resources in a web application.
 
@@ -25,17 +25,19 @@ Our application demonstrates:
 
 ## 3. Tech Stack
 
-| Technology              | Purpose                              |
-| Python                  | Backend programming                  |
-| Flask                   | Web framework and API development    |
-| HTML                    | Login page and dashboard structure   |
-| CSS                     | Frontend styling                     |
-| JavaScript              | API communication and token handling |
-| Postman                 | API testing                          |
-| Python `secrets` module | Secure random token generation       |
+| Technology | Purpose |
+|---|---|
+| Python | Backend programming |
+| Flask | Web framework and API development |
+| HTML | Login page and dashboard structure |
+| CSS | Frontend styling |
+| JavaScript | API communication and token handling |
+| Postman | API testing |
+| Python `secrets` module | Secure random token generation |
 
 ## 4. Project Structure
 
+```text
 token/
 │
 ├── app.py
@@ -47,6 +49,7 @@ token/
 │
 └── templates/
     └── index.html
+```
 
 - `app.py` – Contains the Flask server, authentication logic and API endpoints.
 - `templates/index.html` – Contains the student login page and dashboard.
@@ -108,9 +111,10 @@ http://127.0.0.1:5000
 
 **Step 5:** Enter the demo login credentials:
 
-| Field    | Value      |
+| Field | Value |
+|---|---|
 | Username | student123 |
-| Password | 12345      |
+| Password | 12345 |
 
 **Step 6:** Click Login to access the Student Dashboard.
 
@@ -153,24 +157,26 @@ When the student clicks Logout, the server deletes the token from its token stor
 
 ## 8. API Endpoints
 
-| Endpoint           | Method | Description                                     |
-| `/`                | GET    | Displays the student login page                 |
-| `/login`           | POST   | Verifies credentials and generates a token      |
-| `/student/results` | GET    | Provides student results after token validation |
-| `/logout`          | POST   | Revokes the current authentication token        |
+| Endpoint | Method | Description |
+|---|---|---|
+| `/` | GET | Displays the student login page |
+| `/login` | POST | Verifies credentials and generates a token |
+| `/student/results` | GET | Provides student results after token validation |
+| `/logout` | POST | Revokes the current authentication token |
 
 ## 9. Testing Scenarios
 
 The following scenarios can be tested using Postman or the web application.
 
-| Test Case                            | Expected Result  |
-| Login with valid credentials         | Login successful |
-| Login with invalid credentials       | 401 Unauthorized |
-| Access results with a valid token    | 200 OK           |
-| Access results without a token       | 401 Unauthorized |
+| Test Case | Expected Result |
+|---|---|
+| Login with valid credentials | Login successful |
+| Login with invalid credentials | 401 Unauthorized |
+| Access results with a valid token | 200 OK |
+| Access results without a token | 401 Unauthorized |
 | Access results with an invalid token | 401 Unauthorized |
 | Access results with an expired token | 401 Unauthorized |
-| Access results after logout          | 401 Unauthorized |
+| Access results after logout | 401 Unauthorized |
 
 ## 10. Key Concepts Demonstrated
 
