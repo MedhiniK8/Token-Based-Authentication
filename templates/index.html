@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Portal</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #eaf0f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .box {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            width: 350px;
+            text-align: center;
+            box-shadow: 0 4px 15px #0001;
+        }
+
+        input, button {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .logout {
+            background: #dc2626;
+        }
+
+        #dashboard {
+            display: none;
+        }
+
+        #message {
+            color: #2563eb;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Login Section -->
+    <div class="box" id="login">
+        <h2>Student Portal</h2>
+        <p>Login to access your account</p>
+
+        <input id="username" placeholder="Username">
+
+        <input id="password" type="password"
+               placeholder="Password">
+
+        <button onclick="loginUser()">Login</button>
+
+        <p id="message"></p>
+    </div>
+
+    <!-- Dashboard Section -->
+    <div class="box" id="dashboard">
+        <h2>Student Dashboard</h2>
+        <p>Welcome, <span id="student"></span>!</p>
+
+        <h3>Your Results</h3>
+        <div id="results"></div>
+
+        <button class="logout" onclick="logoutUser()">
+            Logout
+        </button>
+
+        <p id="dashboardMessage"></p>
+    </div>
+
+    <script>
+
+        async function loginUser() {
+
+            const username =
+                document.getElementById("username").value;
+
+            const password =
+                document.getElementById("password").value;
+
+            const response = await fetch("/login", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    username: username,
+                    password: password
+                })
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+
+                sessionStorage.setItem(
+                    "token", data.access_token
+                );
+
+                document.getElementById("login").style.display = "none";
+                document.getElementById("dashboard").style.display = "block";
+
+                loadResults();
+
+            } else {
+
+                document.getElementById("message").innerText =
+                    data.message;
+            }
+        }
+
+
+        async function loadResults() {
+
+            const token = sessionStorage.getItem("token");
+
+            const response = await fetch("/student/results", {
+                method: "GET",
+                headers: {
+                    "Authorization": "Bearer " + token
+                }
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+
+                document.getElementById("student").innerText =
+                    data.student;
+
+                let output = "";
+
+                for (let subject in data.results) {
+                    output += `<p>${subject}: ${data.results[subject]}</p>`;
+                }
+
+                document.getElementById("results").innerHTML =
+                    output;
+
+            } else {
+
+                sessionStorage.removeItem("token");
+
+                document.getElementById("dashboardMessage").innerText =
+                    data.message + ". Please log in again.";
+            }
+        }
+
+
+        async function logoutUser() {
+
+            const token = sessionStorage.getItem("token");
+
+            const response = await fetch("/logout", {
+                method: "POST",
+                headers: {
+                    "Authorization": "Bearer " + token
+                }
+            });
+
+            const data = await response.json();
+
+            sessionStorage.removeItem("token");
+
+            document.getElementById("dashboard").style.display = "none";
+            document.getElementById("login").style.display = "block";
+
+            document.getElementById("message").innerText =
+                data.message || "Logged out";
+        }
+
+    </script>
+
+</body>
+</html>
